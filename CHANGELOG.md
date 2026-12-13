@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### 工作区快捷键开关
+
+- **设置 · Islands UI → 基础设置**新增「接管 ⌘B / Ctrl+B」开关，默认开启（与 1.3.0 行为一致）：关闭后皮肤不再拦截这两个组合键，交还给 Harness 自己的 `sidebar.left.toggle`（Web 端是 `⌥⌘B`，可在「快捷键」里改绑成 `⌘B`）。判断放在 `input.consume()` 之前，宿主命令照常分发；由此产生的原生折叠仍由 frame observer 转成皮肤的工作区状态。
+- 偏好存在 `localStorage` 的 `dsh-islands-ui:workspace-shortcut`（`1` / `0`），和其余皮肤偏好一样只影响本机浏览器；关闭皮肤不会清掉它。开关切换即时生效，不需要刷新页面。
+
 ## 1.3.0 — 2026-11-30
 
 ### 工作区图标

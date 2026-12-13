@@ -61,12 +61,12 @@ Refresh after uninstalling. Your skin preferences stay on this machine and are r
 | :---: | --- | --- |
 | 🏝 | **Floating islands** | Canvas, conversation, workspace, right sidebar and bottom panel become separate rounded surfaces; flat, no drop shadows, separated by color and a 1px hairline |
 | 🧭 | **Persistent rail** | Workspace plus every plugin launcher, shown inline; the home button is a pure conversation / workspace-drawer trigger with no selected state (subtle hover and a translucent click ripple); click a panel to open it, drag to reorder with a floating preview, right-click to show or hide; hovering an icon floats its name to the right in a dark pill that follows the light / dark theme |
-| ⚙️ | **Settings page** | Settings → Islands UI: the skin switch stands alone; Basic settings (accent, model-selector override), Input settings (smooth caret) and Icon settings (set all workspace icons) are grouped into labelled layers |
+| ⚙️ | **Settings page** | Settings → Islands UI: the skin switch stands alone; Basic settings (accent, model-selector override, the ⌘B / Ctrl+B takeover), Input settings (smooth caret) and Icon settings (set all workspace icons) are grouped into labelled layers |
 | 📌 | **Pinned shelf** | Pinned sessions stay in their workspace and are also aggregated between “New session” and “Workspace”; the group collapses |
 | 🎨 | **Workspace icons** | Right-click a workspace → “Change icon…” and pick one of 69 curated Lucide glyphs (searchable), or restore the default; every workspace defaults to `folder` (a fresh install seeds the existing ones too), and Settings can set them all to `folder` in one click; each workspace keeps its own choice and only the sidebar display changes |
 | 🌙 | **Dark mode** | Full dark palette: near-black canvas, dark islands, translucent interaction layers |
 | 🔄 | **Desktop update entry** | Pinned above the settings gear; distinct states for available, downloading, verifying, installing and failure; a 30px disc whose ring follows the host percentage while downloading, sweeps steadily during verification and spins faster with a breath while installing |
-| ⌨️ | **Shortcuts** | `⌘B`, `⌥⌘B`, `⌘,`, `⌘⇧M` (the model menu after enabling the override); buttons show the current binding on hover |
+| ⌨️ | **Shortcuts** | `⌘B`, `⌥⌘B`, `⌘,`, `⌘⇧M` (the model menu after enabling the override); buttons show the current binding on hover; the workspace chord can be released in Settings |
 
 Everything happens in the interface layer. Rail ordering, the pinned shelf and the settings page do not modify your Harness sessions, settings or plugin data.
 

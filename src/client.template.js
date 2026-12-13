@@ -209,6 +209,9 @@ window.__ModuleLoader__.load({
         smoothCaretDesc: '仅作用于对话输入框：光标随文字平滑滑动，颜色跟随强调色；关闭后使用原生输入光标。',
         smoothCaretCompat: '当前 DSH 构建与平滑光标不兼容，已自动回退原生光标；此开关暂不可用。',
         smoothCaretYielded: '检测到其他光标插件，平滑光标已让位；停用该插件后会自动恢复。',
+        workspaceShortcut: '接管 ⌘B / Ctrl+B',
+        workspaceShortcutDesc:
+          '开启时用这两个组合键折叠 / 展开工作区；关闭后交还给 DSH 自己的绑定（Web 端左栏是 ⌥⌘B，可在「快捷键」里改绑），皮肤不再拦截。',
       },
       en: {
         title: 'Islands interface',
@@ -336,6 +339,9 @@ window.__ModuleLoader__.load({
           'This DSH build is not compatible with the smooth caret; the native caret is used and this switch is unavailable.',
         smoothCaretYielded:
           'Another caret plugin is active; the smooth caret yields to it and resumes when that plugin is disabled.',
+        workspaceShortcut: 'Take over ⌘B / Ctrl+B',
+        workspaceShortcutDesc:
+          "On: the chord collapses and expands the workspace. Off: leave it to DSH's own binding (the web sidebar toggle is ⌥⌘B, rebindable in Keyboard shortcuts) and the skin stops intercepting it.",
       },
     };
 
@@ -352,10 +358,13 @@ window.__ModuleLoader__.load({
     const ACCENT_KEY = 'dsh-islands-ui:accent';
     /** Off by default: the native selector keeps its options, team mode included. */
     const MODEL_OVERRIDE_KEY = 'dsh-islands-ui:model-override';
+    /** Whether the skin takes the ⌘B / Ctrl+B workspace toggle chord over. */
+    const WORKSPACE_SHORTCUT_KEY = 'dsh-islands-ui:workspace-shortcut';
     const DEFAULT_ACCENT = '#4176e6';
     const ACCENT_PRESETS = ['#4176e6', '#7c5cff', '#1f9d63', '#e07a2e', '#d94f8a', '#d64545'];
     const listeners = new Set();
     const modelOverrideListeners = new Set();
+    const workspaceShortcutListeners = new Set();
 
     function readStored() {
       try {
@@ -368,6 +377,7 @@ window.__ModuleLoader__.load({
 
     let enabled = readStored();
     let modelOverride = readModelOverride();
+    let workspaceShortcut = readWorkspaceShortcut();
 
     /**
      * Set while the yield guard has stood the skin down: the host sidebar is
@@ -495,6 +505,43 @@ window.__ModuleLoader__.load({
       // The controller removes or re-registers the slot occupant; the settings
       // switch itself renders from the same store.
       for (const listener of modelOverrideListeners) listener();
+    }
+
+    /**
+     * Whether the skin answers ⌘B / Ctrl+B itself. Off hands the chord back to
+     * the host's own `sidebar.left.toggle` (on the web that is ⌥⌘B), so a user
+     * who wants the native collapse does not have to turn the skin off.
+     */
+    function readWorkspaceShortcut() {
+      try {
+        const stored = window.localStorage.getItem(WORKSPACE_SHORTCUT_KEY);
+        return stored === null ? true : stored === '1';
+      } catch {
+        return true;
+      }
+    }
+
+    function subscribeWorkspaceShortcut(listener) {
+      workspaceShortcutListeners.add(listener);
+      return () => workspaceShortcutListeners.delete(listener);
+    }
+
+    function getWorkspaceShortcutSnapshot() {
+      return workspaceShortcut;
+    }
+
+    function useWorkspaceShortcut() {
+      return React.useSyncExternalStore(subscribeWorkspaceShortcut, getWorkspaceShortcutSnapshot);
+    }
+
+    function setWorkspaceShortcut(next) {
+      workspaceShortcut = next === true;
+      try {
+        window.localStorage.setItem(WORKSPACE_SHORTCUT_KEY, workspaceShortcut ? '1' : '0');
+      } catch {
+        /* private mode: the choice still applies for this page. */
+      }
+      for (const listener of workspaceShortcutListeners) listener();
     }
 
     function shortcutKeys(id, fallback = '') {
@@ -3360,6 +3407,7 @@ window.__ModuleLoader__.load({
       const caretBlocked = caretCompat.status === 'missing' || caretYielded;
       const [accent, setAccent] = React.useState(readAccent);
       const modelOverrideOn = useModelOverride();
+      const workspaceShortcutOn = useWorkspaceShortcut();
       const [smooth, setSmooth] = React.useState(readSmoothCaretSetting);
       const [bulkStatus, setBulkStatus] = React.useState('');
       const smoothActive = smooth && !caretBlocked;
@@ -3540,6 +3588,29 @@ window.__ModuleLoader__.load({
               'aria-label': copy.modelOverride,
               title: copy.modelOverride,
               onClick: () => setModelOverride(!modelOverrideOn),
+            },
+            h('span', { className: 'isl-switchThumb' }),
+          ),
+        ),
+        h(
+          'div',
+          { className: 'isl-prefRow' },
+          h(
+            'div',
+            { className: 'isl-prefText' },
+            h('div', { className: 'isl-prefTitle' }, copy.workspaceShortcut),
+            h('div', { className: 'isl-prefDesc' }, copy.workspaceShortcutDesc),
+          ),
+          h(
+            'button',
+            {
+              type: 'button',
+              role: 'switch',
+              className: 'isl-switch',
+              'aria-checked': workspaceShortcutOn,
+              'aria-label': copy.workspaceShortcut,
+              title: copy.workspaceShortcut,
+              onClick: () => setWorkspaceShortcut(!workspaceShortcutOn),
             },
             h('span', { className: 'isl-switchThumb' }),
           ),
@@ -3924,6 +3995,7 @@ window.__ModuleLoader__.load({
             const off = scope.shortcuts.observeFixedInput((input) => {
               if (input.type !== 'keydown') return;
               if (!document.body.hasAttribute(ATTRIBUTE)) return;
+              if (!workspaceShortcut) return;
               const gesture = input.gesture;
               if (gesture.code !== 'KeyB' || gesture.repeat || gesture.composing) return;
               if (!(gesture.meta || gesture.control) || gesture.alt || gesture.shift) return;
