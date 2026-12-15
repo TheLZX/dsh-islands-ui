@@ -7,6 +7,21 @@
 - **设置 · Islands UI → 基础设置**新增「接管 ⌘B / Ctrl+B」开关，默认开启（与 1.3.0 行为一致）：关闭后皮肤不再拦截这两个组合键，交还给 Harness 自己的 `sidebar.left.toggle`（Web 端是 `⌥⌘B`，可在「快捷键」里改绑成 `⌘B`）。判断放在 `input.consume()` 之前，宿主命令照常分发；由此产生的原生折叠仍由 frame observer 转成皮肤的工作区状态。
 - 偏好存在 `localStorage` 的 `dsh-islands-ui:workspace-shortcut`（`1` / `0`），和其余皮肤偏好一样只影响本机浏览器；关闭皮肤不会清掉它。开关切换即时生效，不需要刷新页面。
 
+## 1.3.1 — 2026-12-13
+
+### 兼容性
+
+- 支持 DSH 0.3.0-rc.1：`engines.dsh` 从 `>=0.2.2-rc.1 <0.3.0-0` 放宽到 `>=0.2.2-rc.1 <0.4.0-0`。0.3.0 是新的次版本线，旧上界 `-0` 把整条 0.3.0 预发布线排除在外，DSH 在加载前就跳过整个 bundle，界面完全回到默认外观；现在 0.2.x 与 0.3.x 都继续支持。
+- 0.3.0-rc.1 实测：插件包正常加载，`shell.overlay` 的 6 个座位（顶栏、轨道、轨道设置、置顶区、更新入口、工作区图标对话框）、`contextMenu.icon` 的 `islands.workspaceIcon`、`settings.section` 的 Islands UI 分区全部注册并显示，皮肤界面完整。
+- 0.3 的客户端面变化（React 19、`useTheme` 标准 prop、Factory / list 输出的 DOM 包裹等）没有影响皮肤：本版仍然只按宿主 DOM 契约判定，`data-slot`、`data-phase`、`data-conversation-scroll`、`data-composer-card`、`data-row-key`、`data-shortcut-modal` 与 `--dsw-*` 令牌在 0.3.0-rc.1 中均未变化，兼容门禁照常工作。
+- 本版没有功能与样式改动，只放宽版本声明、同步文档并重建产物。
+
+### 文档
+
+- README 中文版与英文版：支持区间改为「`0.2.2-rc.1` 起的 `0.2.x` 与 `0.3.x`（含预发布，`>=0.2.2-rc.1 <0.4.0-0`）」并注明已在 `0.3.0-rc.1` 实测；顶部徽章由 `0.2.2-rc.1–rc.3` 改为 `0.2.2-rc.1–0.3.0-rc.1`；FAQ 补充「超出支持区间同样不会加载」。
+- `SECURITY.md` 的 DSH 版本说明同步为 0.2.x 与 0.3.x 两条线；issue 模板的 DSH 版本占位符改为 `0.3.0-rc.1`。
+- 重新构建 `client.js`，注入 1.3.1 版本号。
+
 ## 1.3.0 — 2026-11-30
 
 ### 工作区图标

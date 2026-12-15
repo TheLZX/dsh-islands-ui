@@ -8,7 +8,7 @@
     <a href="https://www.npmjs.com/package/dsh-islands-ui"><img alt="downloads" src="https://img.shields.io/npm/dm/dsh-islands-ui?style=flat-square" /></a>
     <a href="https://github.com/DawnCHL/dsh-islands-ui"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-DawnCHL%2Fdsh--islands--ui-3b3b3b?style=flat-square" /></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/npm/l/dsh-islands-ui?style=flat-square" /></a>
-    <img alt="DSH 0.2.2-rc.1–rc.3" src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.2--rc.1%E2%80%93rc.3-4f7cff?style=flat-square" />
+    <img alt="DSH 0.2.2-rc.1–0.3.0-rc.1" src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.2--rc.1%E2%80%930.3.0--rc.1-4f7cff?style=flat-square" />
     <img alt="Platform: macOS, Windows, Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-4f7cff?style=flat-square" />
   </p>
 </div>
@@ -33,7 +33,7 @@ dsh plugin --profile web add dsh-islands-ui
 
 Then refresh (`⌘R` / `Ctrl+R`). The skin is enabled by default. Turn it off at **Settings → Islands UI** to restore the stock appearance immediately; your preference and accent are kept.
 
-> Supports DeepSeek Harness `0.2.2-rc.1`, `0.2.2-rc.2` and `0.2.2-rc.3`; older versions do not load. If a DSH upgrade changes the interface structure, the skin may disable itself with a notice — update the plugin and refresh.
+> Supports DeepSeek Harness `0.2.2-rc.1` and up across the `0.2.x` and `0.3.x` lines, prereleases included (`>=0.2.2-rc.1 <0.4.0-0`); versions outside that range do not load. Verified on `0.3.0-rc.1`. If a DSH upgrade changes the interface structure, the skin may disable itself with a notice — update the plugin and refresh.
 
 Offline or manual install from a local package:
 
@@ -132,7 +132,7 @@ The master switch, accent, model-selector override, smooth-caret switch, pinned-
 
 ## Compatibility
 
-- Supports DSH `0.2.2-rc.1`, `0.2.2-rc.2` and `0.2.2-rc.3`; older versions do not load.
+- Supports DSH `0.2.2-rc.1` and up across the `0.2.x` and `0.3.x` lines, prereleases included (`>=0.2.2-rc.1 <0.4.0-0`); versions outside that range do not load. Verified on `0.3.0-rc.1`.
 - If a DSH upgrade changes key interface structure, the skin disables itself with a notice. Update Islands UI and refresh to recover; you can temporarily re-enable it from **Settings → Islands UI** while the interface looks correct.
 - Dark mode follows DSH; the accent applies to both the skin and native buttons.
 - Use either Islands workspace icons or `dsh-workspace-icons`: both decorate the workspace row's leading folder cell, so enabling both makes them compete for the same spot.
@@ -144,7 +144,7 @@ The master switch, accent, model-selector override, smooth-caret switch, pinned-
 
 **Nothing changed after install.**
 
-Check that the plugin is enabled in the current DSH profile and refresh (`⌘R` / `Ctrl+R`). If your DSH is older than `0.2.2-rc.1`, upgrade DSH first; you can also check the skin status in **Settings → Islands UI**.
+Check that the plugin is enabled in the current DSH profile and refresh (`⌘R` / `Ctrl+R`). If your DSH is older than `0.2.2-rc.1` or outside the range the plugin declares, it will not load — upgrade DSH or the plugin; you can also check the skin status in **Settings → Islands UI**.
 
 **Does it touch my sessions or settings?**
 

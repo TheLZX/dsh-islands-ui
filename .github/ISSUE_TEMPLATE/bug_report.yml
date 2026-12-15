@@ -15,7 +15,7 @@ body:
     attributes:
       label: DeepSeek Harness 版本
       description: 设置 → 关于，或运行 `dsh --version`
-      placeholder: 0.2.2-rc.1
+      placeholder: 0.3.0-rc.1
     validations:
       required: true
 

@@ -8,7 +8,7 @@
     <a href="https://www.npmjs.com/package/dsh-islands-ui"><img alt="downloads" src="https://img.shields.io/npm/dm/dsh-islands-ui?style=flat-square" /></a>
     <a href="https://github.com/DawnCHL/dsh-islands-ui"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-DawnCHL%2Fdsh--islands--ui-3b3b3b?style=flat-square" /></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/npm/l/dsh-islands-ui?style=flat-square" /></a>
-    <img alt="DSH 0.2.2-rc.1–rc.3" src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.2--rc.1%E2%80%93rc.3-4f7cff?style=flat-square" />
+    <img alt="DSH 0.2.2-rc.1–0.3.0-rc.1" src="https://img.shields.io/badge/DeepSeek%20Harness-0.2.2--rc.1%E2%80%930.3.0--rc.1-4f7cff?style=flat-square" />
     <img alt="Platform: macOS, Windows, Linux" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-3b3b3b?style=flat-square" />
   </p>
 </div>
@@ -33,7 +33,7 @@ dsh plugin --profile web add dsh-islands-ui
 
 安装后刷新页面（`⌘R` / `Ctrl+R`）。皮肤默认开启；可在 **设置 → Islands UI** 关闭，关闭后立即恢复 Harness 默认外观，偏好和强调色会保留。
 
-> 支持 DSH `0.2.2-rc.1`、`0.2.2-rc.2` 与 `0.2.2-rc.3`；更低版本不会加载。DSH 升级后如果界面结构发生变化，皮肤可能自动停用并提示，更新插件后刷新即可恢复。
+> 支持 DSH `0.2.2-rc.1` 起的 `0.2.x` 与 `0.3.x`（含预发布，`>=0.2.2-rc.1 <0.4.0-0`）；区间外的版本不会加载，已在 `0.3.0-rc.1` 实测。DSH 升级后如果界面结构发生变化，皮肤可能自动停用并提示，更新插件后刷新即可恢复。
 
 离线或手动安装本地包：
 
@@ -146,7 +146,7 @@ Windows 使用 DSH 原生标题栏，不渲染插件的 40px 顶栏；工作区�
 
 ## 兼容性
 
-- 支持 DSH `0.2.2-rc.1`、`0.2.2-rc.2` 与 `0.2.2-rc.3`；更低版本不会加载。
+- 支持 DSH `0.2.2-rc.1` 起的 `0.2.x` 与 `0.3.x`（含预发布，`>=0.2.2-rc.1 <0.4.0-0`）；区间外的版本不会加载，已在 `0.3.0-rc.1` 实测。
 - 如果 DSH 升级改变了关键界面结构，皮肤会自动停用并提示；更新 Islands UI 后刷新页面即可恢复。确认界面正常时，可在 **设置 → Islands UI** 临时重新启用。
 - 深色模式跟随 DSH；强调色会同时作用于皮肤和原生按钮。
 - 不建议同时启用多个主题/皮肤：它们会修改同一批界面配色和布局规则，后加载的会覆盖先加载的。
@@ -159,7 +159,7 @@ Windows 使用 DSH 原生标题栏，不渲染插件的 40px 顶栏；工作区�
 
 **安装后没有变化？**
 
-先确认当前 DSH 配置（profile）中插件已启用，并刷新页面（`⌘R` / `Ctrl+R`）。如果 DSH 版本低于 `0.2.2-rc.1`，请先升级 DSH；也可以到 **设置 → Islands UI** 查看皮肤状态。
+先确认当前 DSH 配置（profile）中插件已启用，并刷新页面（`⌘R` / `Ctrl+R`）。如果 DSH 版本低于 `0.2.2-rc.1` 或超出插件声明的支持区间，插件不会被加载，请升级 DSH 或更新插件；也可以到 **设置 → Islands UI** 查看皮肤状态。
 
 **会修改我的会话、设置或插件数据吗？**
 
